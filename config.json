@@ -1,0 +1,15 @@
+{
+  "camera": {
+    "index": 1
+  },
+  "table": {
+    "width_cm": 60,
+    "height_cm": 60,
+    "markers": {
+      "0": "top_left",
+      "1": "top_right",
+      "2": "bottom_right",
+      "3": "bottom_left"
+    }
+  }
+}

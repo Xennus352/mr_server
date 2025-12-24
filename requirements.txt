@@ -1,0 +1,10 @@
+opencv-python
+websockets
+# Core AR and Computer Vision
+opencv-contrib-python==4.8.1.78
+
+# Hand Tracking and Gesture Recognition
+mediapipe==0.10.14
+
+# Numerical Operations
+numpy==1.26.4
