@@ -20,7 +20,4 @@ def detect_markers(frame):
     for cid, corner in zip(ids.flatten(), corners):
         results[int(cid)] = corner.reshape(4, 2)
 
-    print('Detected markers:')
-    print(results)
-
     return results

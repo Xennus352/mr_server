@@ -7,6 +7,7 @@ from vision.camera import open_camera
 from vision.aruco_detector import detect_markers
 from vision.hands import detect_hands
 from transport.ws_server import start_server, broadcast
+import pyautogui
 
 def to_serializable(obj):
     if isinstance(obj, (np.ndarray, np.generic)):
@@ -65,8 +66,23 @@ async def main():
                 hand = hands[0]
                 idx_lm = hand.get("pointer")
                 thm_lm = hand.get("thumb_pointer")  # Get the real thumb position
+                is_pinching = hand.get("pinch")
 
                 if idx_lm and thm_lm:
+
+                    # --- ADD THESE 4 LINES TO CONTROL THE MOUSE ---
+                    screen_w, screen_h = pyautogui.size()
+                    # Convert 0-1 range from MediaPipe to screen pixels
+                    mouse_x = int(idx_lm[0] * screen_w)
+                    mouse_y = int(idx_lm[1] * screen_h)
+
+                    # Move the actual OS cursor
+                    pyautogui.moveTo(mouse_x, mouse_y, _pause=False)
+
+                    # If hands.py detects a pinch, perform a click
+                    if is_pinching:
+                        pyautogui.click()
+                    # ----------------------------------------------
                     # Convert Index: 0 to 1 -> -1 to 1
                     hx = (idx_lm[0] * 2 - 1)
                     hy = (1 - idx_lm[1] * 2)
